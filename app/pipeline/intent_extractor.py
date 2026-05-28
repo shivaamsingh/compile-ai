@@ -1,3 +1,4 @@
+
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
@@ -5,13 +6,14 @@ import json
 
 from app.schemas.ir_schema import IRSchema
 
+# Load environment variables
 load_dotenv()
 
+# OpenRouter client
 client = OpenAI(
     api_key=os.getenv("OPENAI_API_KEY"),
     base_url="https://openrouter.ai/api/v1"
 )
-
 
 def extract_intent(user_prompt: str):
 
@@ -45,27 +47,58 @@ User Request:
 {user_prompt}
 """
 
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-20b:free",
-        temperature=0,
-        extra_headers={
-            "HTTP-Referer": "http://localhost:3000",
-            "X-Title": "CompileAI"
-        },
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
-    )
+    # Fallback models
+    MODELS = [
+        "openai/gpt-oss-20b:free",
+        "meta-llama/llama-3.3-70b-instruct:free",
+        "mistralai/mistral-7b-instruct:free"
+    ]
 
+    response = None
+
+    for model_name in MODELS:
+
+        try:
+
+            print(f"\nTrying model: {model_name}")
+
+            response = client.chat.completions.create(
+                model=model_name,
+                temperature=0,
+                extra_headers={
+                    "HTTP-Referer": "http://localhost:3000",
+                    "X-Title": "CompileAI"
+                },
+                messages=[
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ]
+            )
+
+            print(f"Success with model: {model_name}")
+
+            break
+
+        except Exception as e:
+
+            print(f"Model failed: {model_name}")
+            print(e)
+
+    if response is None:
+        raise Exception("All models failed")
+
+    # Extract response
     content = response.choices[0].message.content
 
     if content is None:
         raise ValueError("Empty response")
 
+    # Convert to string
     content = str(content)
+
+    # Remove markdown formatting
     content = content.replace("```json", "")
     content = content.replace("```", "")
     content = content.strip()
@@ -73,9 +106,10 @@ User Request:
     print("\nRAW OUTPUT:\n")
     print(content)
 
+    # Parse JSON
     data = json.loads(content)
 
-    # REPAIR LAYER
+    # Repair Layer
     if "app" in data:
 
         app_data = data["app"]
@@ -89,6 +123,7 @@ User Request:
 
         data = repaired_data
 
+    # Validate with schema
     validated = IRSchema(**data)
 
     return validated
