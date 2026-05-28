@@ -1,0 +1,11 @@
+import json
+
+def validate_json(data):
+
+
+    try:
+        json.dumps(data)
+        return True
+    except Exception:
+        return False
+

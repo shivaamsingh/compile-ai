@@ -10,11 +10,11 @@ from app.validators.consistency_validator import validate_system
 
 from app.repair.repair_engine import repair_system
 
+from app.pipeline.auth_generator import generate_auth_config
 
-
-
-
-
+from app.pipeline.ui_generator import generate_ui_schema
+from app.runtime.codegen import generate_project
+from evaluation.evaluator import evaluate_pipeline
 
 prompt = """
 Build a CRM with:
@@ -80,3 +80,34 @@ if len(repairs) == 0:
 else:
     for repair in repairs:
         print(repair)
+        
+# Stage 7: UI Generation
+ui_schema = generate_ui_schema(ir)
+
+print("\n===== UI SCHEMA =====\n")
+print(ui_schema)
+
+# Stage 8: Authentication Generation
+auth_config = generate_auth_config(ir)
+
+print("\n===== AUTH CONFIG =====\n")
+print(auth_config)
+
+# Stage 9: Code Generation
+generated_project = generate_project(
+    ir,
+    db_schema,
+    api_schema
+)
+
+print("\n===== GENERATED PROJECT =====\n")
+print(generated_project)
+
+# Stage 10: Evaluation
+evaluation_result = evaluate_pipeline(
+    ir,
+    validation_errors
+)
+
+print("\n===== EVALUATION =====\n")
+print(evaluation_result)
