@@ -1,16 +1,16 @@
 # CompileAI
 
-CompileAI is a compiler-inspired AI application generation framework that transforms natural language prompts into structured full-stack application architectures using Large Language Models (LLMs).
+CompileAI is a compiler-inspired AI application generation framework that transforms natural language prompts into structured full-stack software architectures using Large Language Models (LLMs).
 
-Unlike traditional AI code generators that directly produce raw code, CompileAI introduces:
+Unlike traditional AI code generators that directly generate raw code, CompileAI introduces:
 
-* Intermediate Representations (IR),
-* validation layers,
-* repair mechanisms,
-* modular generation pipelines,
-* and architecture-aware synthesis.
+* Intermediate Representations (IR)
+* validation layers
+* repair mechanisms
+* modular generation pipelines
+* architecture-aware synthesis
 
-The project is designed as a multi-stage AI compiler pipeline for automated software engineering.
+The system is designed as a multi-stage AI compiler pipeline for automated software engineering.
 
 ---
 
@@ -23,7 +23,7 @@ Traditional AI code generation systems often:
 * produce broken integrations,
 * and lack structured planning.
 
-CompileAI solves this by treating application generation like a compiler pipeline.
+CompileAI solves this by treating software generation like a compiler pipeline.
 
 Instead of:
 
@@ -46,15 +46,17 @@ DB Schema Generation
 ↓
 API Schema Generation
 ↓
-Auth Generation
-↓
-UI Generation
-↓
-Code Generation
-↓
 Validation
 ↓
 Repair
+↓
+UI Generation
+↓
+Authentication Generation
+↓
+Runtime Code Generation
+↓
+Evaluation
 ↓
 Generated System
 ```
@@ -99,7 +101,7 @@ Generated System
              └────────┬─────────┘
                       ▼
             ┌────────────────────┐
-            │ Code Generator     │
+            │ Runtime Generator  │
             │ Final System Build │
             └────────────────────┘
 ```
@@ -112,11 +114,11 @@ Generated System
 
 Extracts:
 
-* entities,
-* application features,
-* roles,
-* workflows,
-* and relationships
+* entities
+* roles
+* features
+* workflows
+* relationships
 
 from natural language prompts.
 
@@ -126,28 +128,28 @@ from natural language prompts.
 
 Compiler-inspired abstraction layer between:
 
-* natural language,
-* architecture,
-* and generated systems.
+* natural language
+* architecture planning
+* generated runtime artifacts
 
 Benefits:
 
-* modularity,
-* validation,
-* repairability,
-* deterministic transformations.
+* modularity
+* validation
+* repairability
+* deterministic transformations
 
 ---
 
-## Architecture Planner
+# Architecture Planner
 
 Automatically generates:
 
-* frontend architecture,
-* backend architecture,
-* authentication strategy,
-* database technology,
-* service structure.
+* frontend stack
+* backend stack
+* database selection
+* authentication strategy
+* service architecture
 
 Example:
 
@@ -166,22 +168,22 @@ Example:
 
 Generates:
 
-* relational database schemas,
-* entities,
-* typed columns,
-* table relationships.
+* relational schemas
+* database tables
+* typed columns
+* inferred field types
 
 Supports:
 
-* type inference,
-* primary key inference,
-* timestamp inference.
+* type inference
+* primary key inference
+* timestamp inference
 
 ---
 
 # API Schema Generator
 
-Automatically creates REST API specifications.
+Automatically creates REST API endpoint schemas.
 
 Generated APIs:
 
@@ -200,73 +202,17 @@ Example:
 
 ---
 
-# Authentication Generator
-
-Generates:
-
-* JWT-based authentication architecture,
-* login flows,
-* role management,
-* protected route structures.
-
-Supported Concepts:
-
-* Admin
-* User
-* Premium Roles
-* Session Validation
-
----
-
-# UI Generator
-
-Generates frontend UI schemas from application features.
-
-Example generated pages:
-
-* Login Page
-* Dashboard
-* Contacts Page
-* Subscription Panel
-* Analytics Dashboard
-
-Target Stack:
-
-* React
-* Tailwind CSS
-
----
-
-# Code Generator
-
-The `codegen.py` module acts as the final synthesis layer.
-
-Responsibilities:
-
-* generate backend templates,
-* generate API stubs,
-* generate frontend structures,
-* export structured artifacts.
-
-Future versions will support:
-
-* FastAPI runtime generation,
-* React component generation,
-* Docker deployment generation.
-
----
-
 # Validation Engine
 
 Performs compiler-style semantic validation.
 
 Checks:
 
-* API ↔ DB consistency,
-* missing entities,
-* invalid relationships,
-* schema mismatches,
-* incomplete architectures.
+* API ↔ DB consistency
+* missing entities
+* invalid mappings
+* incomplete schemas
+* architecture mismatches
 
 Example:
 
@@ -280,29 +226,79 @@ System validation passed
 
 Automatically repairs:
 
-* missing tables,
-* broken mappings,
-* incomplete structures,
-* invalid schemas.
+* missing database tables
+* broken mappings
+* incomplete structures
+* invalid schemas
 
-This creates a self-healing generation pipeline.
+This creates a self-healing AI generation pipeline.
+
+---
+
+# UI Generator
+
+Generates frontend UI schemas from extracted features.
+
+Example generated pages:
+
+* Login Page
+* Dashboard
+* Contacts Page
+* Analytics Dashboard
+* Subscription Panel
+
+Frontend Concepts:
+
+* React
+* TailwindCSS
+
+---
+
+# Authentication Generator
+
+Generates:
+
+* JWT authentication architecture
+* protected route structures
+* role-based access systems
+* authorization configurations
+
+Supported roles:
+
+* Admin
+* User
+* Premium
+
+---
+
+# Runtime Code Generator
+
+The runtime generator creates generated project artifacts inside the `generated/` directory.
+
+Generated artifacts include:
+
+* backend templates
+* frontend templates
+* API route files
+* database schema files
 
 ---
 
 # Evaluation Framework
 
-The `evaluation/` module measures:
+The evaluation engine measures:
 
-* schema correctness,
-* generation consistency,
-* repair accuracy,
-* architecture completeness.
+* generation completeness
+* architecture consistency
+* validation quality
+* entity coverage
+* feature coverage
 
-Future metrics:
+Example:
 
-* hallucination rate,
-* schema validity score,
-* endpoint consistency score.
+```text
+{'score': 100, 'status': 'PASS'}
+```
 
 ---
 
@@ -318,29 +314,27 @@ compile-ai/
 │   │   ├── db_generator.py
 │   │   ├── api_generator.py
 │   │   ├── ui_generator.py
-│   │   ├── auth_generator.py
+│   │   └── auth_generator.py
+│   │
+│   ├── runtime/
 │   │   └── codegen.py
+│   │
+│   ├── repair/
+│   │   └── repair_engine.py
+│   │
+│   ├── validators/
+│   │   ├── consistency_validator.py
+│   │   └── json_validator.py
 │   │
 │   ├── schemas/
 │   │   ├── ir_schema.py
 │   │   ├── db_schema.py
 │   │   └── api_schema.py
 │   │
-│   ├── validators/
-│   │   └── consistency_validator.py
-│   │
-│   ├── repair/
-│   │   └── repair_engine.py
-│   │
 │   ├── utils/
 │   │   ├── logger.py
 │   │   ├── formatter.py
 │   │   └── helpers.py
-│   │
-│   ├── generated/
-│   │   ├── backend/
-│   │   ├── frontend/
-│   │   └── schemas/
 │   │
 │   └── main.py
 │
@@ -348,8 +342,7 @@ compile-ai/
 │   └── evaluator.py
 │
 ├── frontend/
-│
-├── screenshots/
+├── generated/
 │
 ├── README.md
 ├── requirements.txt
@@ -378,7 +371,7 @@ compile-ai/
 ## Frontend
 
 * React
-* Tailwind CSS
+* TailwindCSS
 
 ## Database
 
@@ -425,7 +418,7 @@ pip install -r requirements.txt
 
 ## Configure API Key
 
-Create `.env`
+Create a `.env` file:
 
 ```env
 OPENAI_API_KEY=your_openrouter_api_key
@@ -433,7 +426,7 @@ OPENAI_API_KEY=your_openrouter_api_key
 
 ---
 
-## Run System
+## Run Project
 
 ```bash
 python -B -m app.main
@@ -453,6 +446,13 @@ System validation passed
 
 ===== REPAIRS =====
 No repairs needed
+
+===== UI SCHEMA =====
+===== AUTH CONFIG =====
+===== GENERATED PROJECT =====
+===== EVALUATION =====
+
+{'score': 100, 'status': 'PASS'}
 ```
 
 ---
@@ -471,13 +471,12 @@ No repairs needed
 # Future Improvements
 
 * Graph-based IR
+* AST-based repair systems
 * Multi-agent orchestration
-* Automatic SQL generation
-* FastAPI runtime synthesis
-* React component generation
+* Real SQL synthesis
+* React component synthesis
 * Docker/Kubernetes deployment generation
 * CI/CD integration
-* AST-based repair system
 * Autonomous software agents
 
 ---
